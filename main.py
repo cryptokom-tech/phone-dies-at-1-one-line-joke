@@ -20,10 +20,12 @@ def main() -> None:
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="") as f:
         f.write(LINE)
-    # Self-check: the gate wants UTF-8 text of 1-140 chars, not whitespace-only.
+    # Self-check: the gate wants UTF-8 text of 1-140 chars, not whitespace-only,
+    # and the judge reads one line, so the entry must hold no newline at all.
     with open(path, "r", encoding="utf-8") as f:
         written = f.read()
     assert written == LINE, "entry.txt does not match the line"
+    assert "\n" not in written, "entry must be a single line"
     assert 1 <= len(written) <= 140, "entry length outside 1-140 chars"
     assert written.strip(), "entry is whitespace-only"
 
